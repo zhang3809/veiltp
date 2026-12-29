@@ -52,6 +52,14 @@ func main() {
 		}
 		fmt.Println(psk)
 
+	case "reality-keygen":
+		creds, err := config.GenerateRealityCredentials()
+		if err != nil {
+			log.Fatalf("reality-keygen failed: %v", err)
+		}
+		fmt.Printf("REALITY_UUID=%s\nREALITY_PRIVATE_KEY=%s\nREALITY_PUBLIC_KEY=%s\nREALITY_SHORT_ID=%s\n",
+			creds.UUID, creds.PrivateKey, creds.PublicKey, creds.ShortID)
+
 	case "version", "-v", "--version":
 		fmt.Printf("veiltp v%s\n", Version)
 
