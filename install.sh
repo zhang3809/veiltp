@@ -216,7 +216,7 @@ VEILTP_SNI=${VEILTP_SNI}
 VEILTP_FALLBACK=${fallback}
 VEILTP_PAD=${VEILTP_PAD}
 VEILTP_PUBLIC_IP=${pub_ip}
-VEILTP_URI=${uri}
+VEILTP_URI='${uri}'
 EOF
   chmod 0600 "$ENV_FILE"
 
@@ -290,7 +290,7 @@ case "${1:-info}" in
     NEW_PSK="$(/usr/local/bin/veiltp keygen)"
     NEW_URI="$(/usr/local/bin/veiltp uri -server "${VEILTP_PUBLIC_IP}:${VEILTP_PORT}" -psk "$NEW_PSK" -sni "$VEILTP_SNI" -pad "$VEILTP_PAD" -tag "VeilTP-${VEILTP_PUBLIC_IP}")"
     sed -i "s|^VEILTP_PSK=.*|VEILTP_PSK=${NEW_PSK}|" "$ENV_FILE"
-    sed -i "s|^VEILTP_URI=.*|VEILTP_URI=${NEW_URI}|" "$ENV_FILE"
+    sed -i "s|^VEILTP_URI=.*|VEILTP_URI='${NEW_URI}'|" "$ENV_FILE"
     systemctl restart veiltp.service
     echo "已更換新金鑰並重啟服務！"
     "$0" info
